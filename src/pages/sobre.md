@@ -8,4 +8,4 @@ Documentação produzida na disciplina Tópicos Especiais em Sistemas de Informa
 
 O sistema documentado é o **CondoCheck**, desenvolvido na disciplina Projeto Integrador de Software.
 
-**Autor(es):** Hilton e Eduardo Augusto
+**Autor(es):** José Hilton e Eduardo Augusto

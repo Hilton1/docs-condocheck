@@ -133,7 +133,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Hilton e Eduardo Augusto – IFAL. Feito com Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} José Hilton e Eduardo Augusto – IFAL. Feito com Docusaurus.`,
       },
       prism: {
         theme: prismThemes.github,
