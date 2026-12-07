@@ -4,32 +4,29 @@ import styles from './styles.module.css';
 
 const FeatureList = [
   {
-    title: 'Easy to Use',
+    title: 'Ordens de serviço',
     Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        O condomínio abre a ordem de serviço com tipo, local, urgência e fotos, e acompanha cada etapa numa linha do tempo até a conclusão.
       </>
     ),
   },
   {
-    title: 'Focus on What Matters',
+    title: 'Propostas lado a lado',
     Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
+        Prestadores enviam propostas pelo mural, e a administradora compara valor, prazo e nota antes de transferir a melhor para aprovação.
       </>
     ),
   },
   {
-    title: 'Powered by React',
+    title: 'Aprovação e avaliação',
     Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
+        O aprovador do condomínio decide, o prestador é avisado pelo WhatsApp e, no fim, recebe uma nota de 1 a 5 que ajuda nas próximas escolhas.
       </>
     ),
   },

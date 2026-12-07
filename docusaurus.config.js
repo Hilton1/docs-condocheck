@@ -100,6 +100,7 @@ const config = {
             label: 'Documentação',
           },
           {to: '/blog', label: 'Novidades', position: 'left'},
+          {to: '/sobre', label: 'Sobre', position: 'left'},
           {
             href: 'https://github.com/Hilton1/docs-condocheck',
             label: 'GitHub',
