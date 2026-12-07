@@ -1,0 +1,83 @@
+---
+sidebar_position: 1
+title: Instalação
+description: Como acessar o CondoCheck publicado e como rodar a API e o front-end no seu computador.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Instalação
+
+O CondoCheck é uma aplicação web: **para usar, não é preciso instalar nada**. Basta abrir [chamados-front-sandy.vercel.app](https://chamados-front-sandy.vercel.app) no navegador (Chrome, Firefox, Edge ou Safari), no computador ou no celular.
+
+Esta página é para quem vai **rodar o projeto localmente**, por exemplo para desenvolver uma nova funcionalidade.
+
+## Pré-requisitos
+
+- Node.js 22 ou superior
+- Git
+- Docker, para o banco PostgreSQL local
+
+:::note
+O login usa o **Clerk** e os anexos usam o **Supabase Storage**. Sem essas chaves no `.env`, a API sobe normalmente, mas o login e o envio de arquivos não funcionam.
+:::
+
+## Passo a passo
+
+<Tabs groupId="sistema-operacional">
+  <TabItem value="linux" label="Linux (Ubuntu)" default>
+
+```bash title="Terminal"
+sudo apt install git docker.io docker-compose-v2
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+nvm install 22
+git clone https://github.com/Hilton1/chamados-back.git
+git clone https://github.com/Hilton1/chamados-front.git
+```
+
+  </TabItem>
+  <TabItem value="windows" label="Windows">
+
+```powershell title="PowerShell"
+winget install Git.Git Docker.DockerDesktop OpenJS.NodeJS.LTS
+git clone https://github.com/Hilton1/chamados-back.git
+git clone https://github.com/Hilton1/chamados-front.git
+```
+
+  </TabItem>
+</Tabs>
+
+Depois, suba a API. O Docker Compose cria o banco e a API com recarregamento automático:
+
+```bash title="chamados-back" {3}
+cp .env.example .env
+npm install
+docker compose up -d
+npx prisma migrate dev
+npm run seed
+```
+
+A linha destacada sobe o PostgreSQL em `localhost:5432` e a API em `localhost:3333`. O comando `npm run seed` cria os tipos de serviço iniciais e a primeira pessoa da administradora.
+
+Por fim, rode o front-end:
+
+```bash title="chamados-front"
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+O front abre em `http://localhost:3000`.
+
+:::tip[Modo de demonstração]
+Com `NEXT_PUBLIC_MOCK=true` no `.env.local`, o front funciona **sem API e sem Clerk**, com dados fictícios em memória. O menu do usuário ganha a opção "Entrar como", que troca de perfil sem recarregar a página.
+:::
+
+## Conferindo se deu certo
+
+```bash title="Terminal"
+curl localhost:3333/api/health
+```
+
+A resposta deve indicar que a API e o banco estão no ar. Em seguida, siga os [Primeiros passos](./primeiros-passos.md).
