@@ -36,6 +36,20 @@ Em **Comparar propostas**, cada prestador aparece em um cartão com valor, dispo
 
 ## 4. Aprovar, executar e concluir
 
+```mermaid
+flowchart LR
+  AB[ABERTO] -->|administradora transfere| AG[AGUARDANDO_APROVACAO]
+  AG -->|aprovador reprova| AB
+  AG -->|aprovador aprova| EX[EM_EXECUCAO]
+  AB -->|administradora aprova direto| EX
+  EX -->|comprovante de pagamento| CO[CONCLUIDO]
+  AB -->|cancelar| CA[CANCELADO]
+  AG -->|cancelar| CA
+  EX -->|cancelar| CA
+```
+
+A administradora só aprova direto quando o condomínio **não tem aprovador** definido.
+
 | Situação | O que acontece | Quem age |
 |---|---|---|
 | Aberta | Recebe propostas | Prestadores |

@@ -17,7 +17,7 @@ flowchart LR
   A -- valida sessão --> C
   A --> B[(PostgreSQL<br/>Supabase)]
   A --> S[Supabase Storage<br/>anexos]
-  F -. link wa.me .-> W[WhatsApp do prestador]
+  F -.->|"link wa.me"| W[WhatsApp do prestador]
 ```
 
 ## Componentes
@@ -47,23 +47,7 @@ A regra de negócio e o filtro por condomínio ficam **sempre no service**, nunc
 
 ## Situações da ordem de serviço
 
-As mudanças de situação passam por uma única função, a **máquina de estados** (`estado.ts`). Nenhum outro trecho altera o campo `status` diretamente.
-
-```mermaid
-stateDiagram-v2
-  [*] --> ABERTO
-  ABERTO --> AGUARDANDO_APROVACAO: administradora transfere
-  AGUARDANDO_APROVACAO --> ABERTO: aprovador reprova
-  AGUARDANDO_APROVACAO --> EM_EXECUCAO: aprovador aprova
-  ABERTO --> EM_EXECUCAO: administradora aprova direto
-  EM_EXECUCAO --> CONCLUIDO: comprovante de pagamento
-  ABERTO --> CANCELADO
-  AGUARDANDO_APROVACAO --> CANCELADO
-  EM_EXECUCAO --> CANCELADO
-  CONCLUIDO --> [*]
-```
-
-A administradora só aprova direto quando o condomínio **não tem aprovador** definido.
+As mudanças de situação passam por uma única função, a **máquina de estados** (`estado.ts`). Nenhum outro trecho altera o campo `status` diretamente. O caminho completo, do ponto de vista de quem usa o sistema, está em [Primeiros passos](../guia-do-usuario/primeiros-passos.md#4-aprovar-executar-e-concluir).
 
 ## Autenticação
 
